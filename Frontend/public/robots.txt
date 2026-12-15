@@ -1,0 +1,8 @@
+# Plataforma de Gestion de Solicitudes Academicas
+# ISIL - Programacion Web II (30690)
+
+User-agent: *
+Allow: /
+Disallow: /panel
+Disallow: /administracion
+Disallow: /solicitudes/

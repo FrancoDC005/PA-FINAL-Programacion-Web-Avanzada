@@ -1,0 +1,34 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+build/
+coverage/
+.next/
+
+# Variables de entorno (NUNCA subir el archivo real)
+.env
+.env.*
+!.env.example
+
+# Registros
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Temporales de Lighthouse y auditorías
+lighthouse-report-*.html
+.cache/
+.temp/
