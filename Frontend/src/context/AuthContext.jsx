@@ -14,7 +14,6 @@ export const AuthProvider = ({ children }) => {
   const [usuario, setUsuario] = useState(null);
   const [cargando, setCargando] = useState(true);
 
-  // Recuperar sesión al recargar la página
   useEffect(() => {
     const verificarSesion = async () => {
       const token = sessionStorage.getItem("token");
@@ -40,7 +39,6 @@ export const AuthProvider = ({ children }) => {
     const manejarExpiracion = () => {
       cerrarSesion();
       setUsuario(null);
-      window.dispatchEvent(new Event("sesion-expirada"));
     };
 
     window.addEventListener("sesion-expirada", manejarExpiracion);
@@ -50,10 +48,8 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  // Iniciar sesión
   const login = async (datos) => {
     const respuesta = await iniciarSesion(datos);
-
     setUsuario(respuesta.usuario);
 
     window.dispatchEvent(new Event("sesion-iniciada"));
@@ -61,7 +57,6 @@ export const AuthProvider = ({ children }) => {
     return respuesta;
   };
 
-  // Registrar usuario
   const registro = async (datos) => {
     const respuesta = await registrarUsuario(datos);
 
@@ -75,7 +70,6 @@ export const AuthProvider = ({ children }) => {
     return respuesta;
   };
 
-  // Cerrar sesión
   const logout = () => {
     cerrarSesion();
     setUsuario(null);

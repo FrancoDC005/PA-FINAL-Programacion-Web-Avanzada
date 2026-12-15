@@ -1,31 +1,35 @@
 
 import "./App.css";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+} from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 import { SolicitudProvider } from "./context/SolicitudContext";
+
 import ProtectedRoute from "./components/ProtectedRoute";
+import Navbar from "./components/Navbar";
 
 import Login from "./pages/Login";
 import Registro from "./pages/Registro";
+import Dashboard from "./pages/Dashboard";
+import Solicitudes from "./pages/Solicitudes";
+import NuevaSolicitud from "./pages/NuevaSolicitud";
+import DetalleSolicitud from "./pages/DetalleSolicitud";
+import EditarSolicitud from "./pages/EditarSolicitud";
+import AdminDashboard from "./pages/AdminDashboard";
 
-// Panel provisional del estudiante
-function Dashboard() {
+function LayoutPrivado() {
   return (
-    <div>
-      <h1>Panel principal del estudiante</h1>
-      <p>Bienvenido al sistema de Gestión Académica.</p>
-    </div>
-  );
-}
-
-// Panel provisional del administrador
-function AdminDashboard() {
-  return (
-    <div>
-      <h1>Panel administrativo</h1>
-      <p>Bienvenido al panel de administración.</p>
-    </div>
+    <>
+      <Navbar />
+      <Outlet />
+    </>
   );
 }
 
@@ -35,28 +39,58 @@ function App() {
       <AuthProvider>
         <SolicitudProvider>
           <Routes>
-
-            {/* RUTAS PÚBLICAS */}
-            <Route path="/login" element={<Login />} />
-            <Route path="/registro" element={<Registro />} />
-
-            {/* RUTAS PARA USUARIOS AUTENTICADOS */}
-            <Route element={<ProtectedRoute />}>
-              <Route path="/" element={<Dashboard />} />
-            </Route>
-
-            {/* RUTA EXCLUSIVA PARA ADMINISTRADORES */}
             <Route
-              element={
-                <ProtectedRoute roles={["administrativo"]} />
-              }
-            >
-              <Route path="/admin" element={<AdminDashboard />} />
+              path="/login"
+              element={<Login />}
+            />
+
+            <Route
+              path="/registro"
+              element={<Registro />}
+            />
+
+            <Route element={<ProtectedRoute />}>
+              <Route element={<LayoutPrivado />}>
+                <Route element={<ProtectedRoute roles={["estudiante"]} />}>
+                  <Route
+                    path="/"
+                    element={<Dashboard />}
+                  />
+
+                  <Route
+                    path="/solicitudes/nueva"
+                    element={<NuevaSolicitud />}
+                  />
+
+                  <Route
+                    path="/solicitudes/:id/editar"
+                    element={<EditarSolicitud />}
+                  />
+                </Route>
+
+                <Route
+                  path="/solicitudes"
+                  element={<Solicitudes />}
+                />
+
+                <Route
+                  path="/solicitudes/:id"
+                  element={<DetalleSolicitud />}
+                />
+
+                <Route element={<ProtectedRoute roles={["administrativo"]} />}>
+                  <Route
+                    path="/admin"
+                    element={<AdminDashboard />}
+                  />
+                </Route>
+              </Route>
             </Route>
 
-            {/* RUTA NO ENCONTRADA */}
-            <Route path="*" element={<Navigate to="/login" replace />} />
-
+            <Route
+              path="*"
+              element={<Navigate to="/login" replace />}
+            />
           </Routes>
         </SolicitudProvider>
       </AuthProvider>

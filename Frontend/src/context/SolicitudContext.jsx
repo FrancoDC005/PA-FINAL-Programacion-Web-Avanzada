@@ -26,8 +26,15 @@ export function SolicitudProvider({ children }) {
   const [filtroEstado, setFiltroEstado] = useState("");
   const [terminoBusqueda, setTerminoBusqueda] = useState("");
 
-  // Cargar solicitudes desde el backend
   const cargarSolicitudes = useCallback(async () => {
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      setSolicitudes([]);
+      setCargando(false);
+      return;
+    }
+
     try {
       setCargando(true);
       setError(null);
@@ -45,32 +52,58 @@ export function SolicitudProvider({ children }) {
     }
   }, []);
 
-  // Cargar solicitudes solamente si existe una sesión
   useEffect(() => {
-    const token = sessionStorage.getItem("token");
+    const manejarInicioSesion = () => {
+      cargarSolicitudes();
+    };
 
-    if (token) {
+    const manejarCierreSesion = () => {
+      setSolicitudes([]);
+      setError(null);
+      setCargando(false);
+    };
+
+    window.addEventListener(
+      "sesion-iniciada",
+      manejarInicioSesion
+    );
+
+    window.addEventListener(
+      "sesion-expirada",
+      manejarCierreSesion
+    );
+
+    if (sessionStorage.getItem("token")) {
       cargarSolicitudes();
     } else {
       setCargando(false);
     }
+
+    return () => {
+      window.removeEventListener(
+        "sesion-iniciada",
+        manejarInicioSesion
+      );
+
+      window.removeEventListener(
+        "sesion-expirada",
+        manejarCierreSesion
+      );
+    };
   }, [cargarSolicitudes]);
 
-  // Crear solicitud
   const agregarSolicitud = async (datos) => {
     const respuesta = await crearSolicitud(datos);
     await cargarSolicitudes();
     return respuesta;
   };
 
-  // Actualizar solicitud
   const actualizarSolicitudLocal = async (id, datos) => {
     const respuesta = await actualizarSolicitud(id, datos);
     await cargarSolicitudes();
     return respuesta;
   };
 
-  // Cambiar estado de solicitud
   const actualizarEstado = async (id, estado, respuesta = "") => {
     const resultado = await cambiarEstado(id, {
       estado,
@@ -78,22 +111,20 @@ export function SolicitudProvider({ children }) {
     });
 
     await cargarSolicitudes();
+
     return resultado;
   };
 
-  // Eliminar solicitud
   const eliminarSolicitudLocal = async (id) => {
     const resultado = await eliminarSolicitud(id);
     await cargarSolicitudes();
     return resultado;
   };
 
-  // Obtener solicitud por ID
   const obtenerPorId = async (id) => {
     return await obtenerSolicitud(id);
   };
 
-  // Aplicar filtros
   const solicitudesFiltradas = solicitudes.filter((solicitud) => {
     const coincideTipo =
       !filtroTipo || solicitud.tipo === filtroTipo;
@@ -112,7 +143,6 @@ export function SolicitudProvider({ children }) {
     return coincideTipo && coincideEstado && coincideBusqueda;
   });
 
-  // Datos disponibles para los componentes
   const valor = {
     solicitudes,
     solicitudesFiltradas,
@@ -139,7 +169,6 @@ export function SolicitudProvider({ children }) {
   );
 }
 
-// Hook personalizado
 export function useSolicitudes() {
   const context = useContext(SolicitudContext);
 

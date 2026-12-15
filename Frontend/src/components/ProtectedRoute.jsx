@@ -6,7 +6,7 @@ const ProtectedRoute = ({ roles }) => {
   const { usuario, cargando } = useAuth();
 
   if (cargando) {
-    return <p>Verificando sesión...</p>;
+    return <p className="loading">Verificando sesión...</p>;
   }
 
   if (!usuario) {
@@ -14,7 +14,10 @@ const ProtectedRoute = ({ roles }) => {
   }
 
   if (roles && !roles.includes(usuario.rol)) {
-    return <Navigate to="/" replace />;
+    const destino =
+      usuario.rol === "administrativo" ? "/admin" : "/";
+
+    return <Navigate to={destino} replace />;
   }
 
   return <Outlet />;
