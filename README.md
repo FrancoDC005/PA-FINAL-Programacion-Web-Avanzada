@@ -361,7 +361,7 @@ curl -X POST http://localhost:4000/api/solicitudes \
 
 ## 12. Video de exposición
 
-**Video público de YouTube:** [PEGAR AQUÍ EL ENLACE]
+**Video público de YouTube:** https://www.youtube.com/@rodrigosalas9854
 
 > El video debe estar publicado en YouTube, ser público y permitir
 > identificar la participación efectiva de cada integrante con la cámara
