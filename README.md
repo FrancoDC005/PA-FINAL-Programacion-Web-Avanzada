@@ -14,7 +14,7 @@ queda disponible en la base de datos remota.
 | Integrante | Rol en el proyecto | Participación |
 |---|---|---|
 | Franco Andrés Díaz Carreal | Frontend React + JWT | Interceptor de Axios con renovación de token CSRF, contexts de sesión y de solicitudes, componentes de interfaz, sistema de diseño y maquetación responsive |
-| Rodrigo Adrián Salas Sandoval | Backend Express + despliegue en la nube | Modelos de Mongoose, rutas de la API, autenticación y autorización, despliegue en Render con MongoDB Atlas y configuración de CORS |
+| Rodrigo Adrian Salas Sandoval | Backend Express + despliegue en la nube | Modelos de Mongoose, rutas de la API, autenticación y autorización, despliegue en Render con MongoDB Atlas y configuración de CORS |
 | Ángel Fernando Reyes Moreno | Seguridad, pruebas y documentación | Helmet.js, protección CSRF, validación y sanitización XSS, suite de pruebas automatizadas, auditoría Lighthouse y documentación del proyecto |
 
 *(Los nombres y roles se completan con los integrantes definitivos del equipo
